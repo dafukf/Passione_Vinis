@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="Css/cadastro.css" />
+        <title>Cadastro</title>
+    </head>
+    <body>
+        <div id="geral">
+            <div id="cabecalho">
+                <div id="logo">Passione</div>
+            </div>
+            <div id="menu">
+                <ul>
+                    <li><a href="index.html">Loja</a></li>
+                    <li><a href="cadastro.html">Cadastro</a></li>
+                </ul>
+            </div>
+            <div id="icones">
+                <img src="Imgs/icones/login.png" alt="login" />
+                <img
+                    src="Imgs/icones/carrinho.png"
+                    alt="carrinho"
+                    id="icone-carrinho"
+                />
+            </div>
+
+            <div class="tittle">
+                <h1>Cadastro Pessoa</h1>
+            </div>
+
+            <div class="div-form">
+                <form action="" class="cadastro-form">
+                    <label for="nome">nome</label>
+                    <input
+                        type="text"
+                        name="nome"
+                        id="nome"
+                        placeholder="Digite o nome"
+                    />
+                    <label for="sobreNome">Sobrenome</label>
+                    <input
+                        type="text"
+                        name="sobreNome"
+                        id="sobreNome"
+                        placeholder="Digite o Sobrenome"
+                    />
+                    <label for="cpf">CPF</label>
+                    <input
+                        type="text"
+                        name="cpf"
+                        id="cpf"
+                        placeholder="Digite o CPF"
+                    />
+
+                    <label for="Telefone">Telefone</label>
+                    <input
+                        type="text"
+                        name="Telefone"
+                        id="Telefone"
+                        placeholder="Digite o Telefone"
+                    />
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="Digite o E-mail"
+                    />
+                    <label for="dataNascimento">Data de Nascimento</label>
+                    <input
+                        type="text"
+                        name="dataNascimento"
+                        id="dataNascimento"
+                        placeholder="Digite a Data de Nascimento"
+                    />
+                    <label for="cep">CEP</label>
+                    <input
+                        type="text"
+                        name="cep"
+                        id="cep"
+                        placeholder="Digite o CEP"
+                    />
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        name="senha"
+                        id="senha"
+                        placeholder="Digite a Senha"
+                    />
+                    <div class="oculto">
+                        <label for="rua">Rua</label>
+                        <input type="text" name="rua" id="rua" />
+
+                        <label for="bairro">Bairro</label>
+                        <input type="text" name="bairro" id="bairro" />
+
+                        <label for="cidade">Cidade</label>
+                        <input type="text" name="cidade" id="cidade" />
+
+                        <label for="estado">Estado</label>
+                        <input type="text" name="estado" id="estado" />
+                    </div>
+
+                    <button
+                        class="btnCadastro"
+                        id="envCadastro"
+                        name="envCadastro"
+                    >
+                        Enviar Cadastro
+                    </button>
+                </form>
+            </div>
+        </div>
+        <script src="Js/viaCep.js"></script>
+    </body>
+</html>

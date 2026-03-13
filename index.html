@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Passione Vinis</title>
+        <link rel="stylesheet" href="Css/style.css" />
+        <script type="module" src="Js/carregarProdutos.js" defer></script>
+        <script src="Js/carrinho.js" defer></script>
+    </head>
+    <body>
+        <div id="geral">
+            <div id="cabecalho">
+                <div id="logo">Passione</div>
+            </div>
+            <div id="menu">
+                <ul>
+                    <li><a href="index.html">Loja</a></li>
+                    <li><a href="cadastro.html">Cadastro</a></li>
+                </ul>
+            </div>
+            <div id="icones">
+                <img src="Imgs/icones/login.png" alt="login" />
+                <div id="btn-abrir-carrinho">
+                    <img
+                        src="Imgs/icones/carrinho.png"
+                        alt="carrinho"
+                        id="icone-carrinho"
+                    />
+                    <span id="contador-carrinho">0</span>
+                </div>
+            </div>
+
+            <div id="titulo">
+                <ul id="menuSecoes">
+                    <li><a href="#" id="linkTodos">Todos os Produtos</a></li>
+                    <li><a href="#">Seção 01</a></li>
+                    <li><a href="#">Seção 02</a></li>
+                    <li><a href="#">Seção 03</a></li>
+                    <li><a href="#">Seção 04</a></li>
+                </ul>
+            </div>
+            <div id="corpo">
+                <div id="areaPesquisa">
+                    <h3>Pesquise seus Produtos</h3>
+                    <h2>Catálogos</h2>
+                </div>
+                <div id="InputPesquise">
+                    <input
+                        type="text"
+                        name="pesquisa"
+                        id="pesquisa"
+                        class="inputpesquisa"
+                        maxlength="100"
+                        placeholder="Digite o Produto Desejado"
+                    />
+
+                    <button type="button">Buscar</button>
+                </div>
+            </div>
+            <div id="cards">
+                <div class="card">
+                    <img src="imagens/produto1.png" alt="produto1" />
+                    <h3>Produto01</h3>
+                    <p>Descrição das características dos produtos</p>
+                    <span class="valorUnitario">R$ 23,00 und</span>
+                    <button>adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="carrinho-overlay" class="carrinho-oculto">
+            <div id="carrinho-drawer">
+                <div class="carrinho-header">
+                    <h2>Seu Carrinho</h2>
+                    <button id="fechar-carrinho">&times;</button>
+                </div>
+                <div class="carrinho-body">
+                    <ul id="lista-itens-carrinho">
+                        <li class="item-carrinho">
+                            <img
+                                src="imagens/produto_exemplo.png"
+                                alt="Produto Exemplo"
+                            />
+                            <div class="item-detalhes">
+                                <h4>Nome do Produto</h4>
+                                <p>R$ 99,99</p>
+                                <p>Quantidade: <span>1</span></p>
+                            </div>
+                            <button class="remover-item">&times;</button>
+                        </li>
+                    </ul>
+                    <p class="carrinho-vazio-mensagem">
+                        Seu carrinho está vazio.
+                    </p>
+                </div>
+                <div class="carrinho-footer">
+                    <p>Total: <span id="carrinho-total">R$ 0,00</span></p>
+                    <button id="finalizar-compra">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,656 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+#geral {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#cabecalho {
+    background: linear-gradient(135deg, #8b5e3c 0%, #6b4423 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#logo {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+#menu {
+    background-color: #111827;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#menu ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+#menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #f2c94c;
+    transition: width 0.3s ease;
+}
+
+#menu a:hover {
+    color: #f2c94c;
+}
+
+#menu a:hover::after {
+    width: 100%;
+}
+
+#icones {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background-color: #f5f5f5;
+    justify-content: flex-end;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#icones img {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#icones img:hover {
+    transform: scale(1.1);
+}
+
+#titulo {
+    background-color: #e6e2d3;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.contador-carrinho {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.btn-abrir-carrinho {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+#menuSecoes {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+#menuSecoes li a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: 2px solid transparent;
+}
+
+#menuSecoes li a:hover {
+    background-color: #8b5e3c;
+    color: white;
+    border-color: #8b5e3c;
+}
+
+#menuSecoes li a.ativo {
+    background-color: #8b5e3c;
+    color: white;
+    border-color: #8b5e3c;
+}
+
+#corpo {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    width: 100%;
+}
+
+#areaPesquisa {
+    margin-bottom: 2rem;
+}
+
+#areaPesquisa h3 {
+    color: #6b7280;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+#areaPesquisa h2 {
+    color: #1a1a1a;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+#InputPesquise {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#InputPesquise input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#InputPesquise input:focus {
+    outline: none;
+    border-color: #8b5e3c;
+    box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.1);
+}
+
+#InputPesquise button {
+    padding: 0.8rem 2rem;
+    background-color: #b7410e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+#InputPesquise button:hover {
+    background-color: #8b5e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+#InputPesquise button:active {
+    transform: translateY(0);
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #e6e2d3;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: #8b5e3c;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    padding: 1rem;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    font-weight: bold;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.card p {
+    padding: 0 1rem;
+    font-size: 0.85rem;
+    color: #666;
+    flex-grow: 1;
+    min-height: 2.5rem;
+}
+
+.valorUnitario {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f2c94c;
+}
+
+.card button {
+    margin: 1rem;
+    padding: 0.8rem 1.5rem;
+    background-color: #8b5e3c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.card button:hover {
+    background-color: #b7410e;
+    transform: scale(1.05);
+}
+
+.card button:active {
+    transform: scale(0.98);
+}
+
+footer {
+    background-color: #111827;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: auto;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #f2c94c;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+@media (max-width: 768px) {
+    #menu ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    #menuSecoes {
+        gap: 0.8rem;
+    }
+
+    #menuSecoes li a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    #InputPesquise {
+        flex-direction: column;
+    }
+
+    #cards {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1rem;
+    }
+
+    .card img {
+        height: 180px;
+    }
+
+    #areaPesquisa h2 {
+        font-size: 1.5rem;
+    }
+
+    #cabecalho {
+        padding: 1rem 1.5rem;
+    }
+
+    #logo {
+        font-size: 1.5rem;
+    }
+
+    #menu {
+        padding: 0.8rem 1.5rem;
+    }
+
+    #icones {
+        padding: 0.8rem 1.5rem;
+    }
+
+    #corpo {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #cards {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.8rem;
+    }
+
+    .card img {
+        height: 150px;
+    }
+
+    .card h3 {
+        font-size: 0.9rem;
+        padding: 0.8rem;
+    }
+
+    .card p {
+        font-size: 0.75rem;
+        padding: 0 0.8rem;
+    }
+
+    .valorUnitario {
+        font-size: 1rem;
+    }
+
+    .card button {
+        margin: 0.8rem;
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    #menuSecoes {
+        gap: 0.5rem;
+    }
+
+    #menuSecoes li a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    #InputPesquise input {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    #InputPesquise button {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    #areaPesquisa h2 {
+        font-size: 1.2rem;
+    }
+
+    #areaPesquisa h3 {
+        font-size: 0.85rem;
+    }
+}
+
+/* Estilos para o Overlay do Carrinho */
+#carrinho-overlay {
+    position: fixed; /* Fixo na tela */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fundo semi-transparente */
+    display: flex; /* Para centralizar o modal ou posicionar o drawer */
+    justify-content: flex-end; /* Alinha o drawer à direita */
+    align-items: flex-start; /* Alinha o drawer ao topo */
+    z-index: 1000; /* Garante que o carrinho fique acima de outros elementos */
+    opacity: 1; /* Visível por padrão para transição */
+    visibility: visible; /* Visível por padrão para transição */
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease; /* Transição suave */
+}
+
+/* Classe para ocultar o carrinho */
+.carrinho-oculto {
+    opacity: 0 !important; /* Força a opacidade para 0 */
+    visibility: hidden !important; /* Esconde o elemento */
+    pointer-events: none; /* Impede interações quando oculto */
+}
+
+/* Estilos para o Drawer do Carrinho (barra lateral) */
+#carrinho-drawer {
+    width: 350px; /* Largura do carrinho */
+    height: 100%;
+    background-color: #fff;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2); /* Sombra para destacar */
+    transform: translateX(0); /* Posição inicial (visível) */
+    transition: transform 0.3s ease; /* Transição suave para deslizar */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Quando o carrinho está oculto, o drawer desliza para fora */
+.carrinho-oculto #carrinho-drawer {
+    transform: translateX(100%); /* Desliza para fora da tela (direita) */
+}
+
+/* Estilos para o cabeçalho do carrinho */
+.carrinho-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.carrinho-header h2 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.carrinho-header button {
+    background: none;
+    border: none;
+    font-size: 2em;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Estilos para o corpo do carrinho */
+.carrinho-body {
+    flex-grow: 1; /* Ocupa o espaço restante */
+    padding: 15px;
+    overflow-y: auto; /* Adiciona scroll se o conteúdo for muito longo */
+}
+
+#lista-itens-carrinho {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 10px;
+}
+
+.item-carrinho:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.item-carrinho img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+
+.item-detalhes {
+    flex-grow: 1;
+}
+
+.item-detalhes h4 {
+    margin: 0 0 5px 0;
+    font-size: 1em;
+}
+
+.item-detalhes p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.remover-item {
+    background: none;
+    border: none;
+    color: #ff0000;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.carrinho-vazio-mensagem {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* Estilos para o rodapé do carrinho */
+.carrinho-footer {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.carrinho-footer p {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.carrinho-footer button {
+    background-color: #28a745; /* Cor verde para o botão de finalizar */
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.carrinho-footer button:hover {
+    background-color: #218838;
+}
+
+.img-carrinho {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.item-detalhes {
+    flex-grow: 1;
+    padding: 0 10px;
+}
+.item-detalhes h4 {
+    margin: 0;
+    font-size: 14px;
+}
+.item-detalhes {
+    margin: 5px 0;
+}
+
+#btn_alt_quantidade {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    gap: 5px;
+}
+
+#btn_alt_quantidade button {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    background: #ddd;
+    border: none;
+    font-weight: bold;
+}
+#btn_alt_quantidade input {
+    width: 50px;
+    height: 25px;
+    text-align: center;
+    border: 1px solid #ccc;
+    -moz-appearance: textfield;
+}
+
+.remover-item {
+    background: none;
+    border: none;
+    color: red;
+    font-size: 20px;
+    cursor: pointer;
+}
